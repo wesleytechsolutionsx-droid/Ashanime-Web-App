@@ -2,7 +2,6 @@ import AnimeTrailersHome from "./AnimeTrailersHome";
 import TopAnime from "./TopAnime";
 import Navbar from "../Shared/Navbar";
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router";
 import MobileNav from "../Shared/MobileNav";
 import ContinueWatching from "./ContinueWatching";
 import { RecentReleases } from "./RecentReleases";
@@ -23,8 +22,6 @@ import {
 export const Home = () => {
   const [currentPage, setCurrentPage] = useState(1);
 
-  const navigate = useNavigate();
-  const userSignedIn = typeof localStorage.getItem("user") === "string";
   const continueWatching = useSelector(
     (state: RootState) => state.videoState.continueWatching
   );
@@ -46,7 +43,9 @@ export const Home = () => {
 
   //  get continue watching from firebase on load and set in redux
   useEffect(() => {
-    onValue(
+    if (!uid) return;
+
+    return onValue(
       ref(db, `users/${uid}/continueWatching`),
       (snapshot: { val: () => any }) => {
         const data = snapshot.val();
@@ -58,7 +57,9 @@ export const Home = () => {
   }, [dispatch, uid]);
 
   useEffect(() => {
-    onValue(
+    if (!uid) return;
+
+    return onValue(
       ref(db, `users/${uid}/bookmarks`),
       (snapshot: { val: () => any }) => {
         const data = snapshot.val();
@@ -70,9 +71,8 @@ export const Home = () => {
   }, [dispatch, uid]);
 
   useEffect(() => {
-    !userSignedIn && navigate("/login");
     window.scrollTo(0, 0);
-  }, [navigate, userSignedIn]);
+  }, []);
 
   return (
     <motion.div

@@ -1,18 +1,22 @@
 import { useNavigate } from "react-router";
 import { setUser } from "../../../redux/google-slice";
+import { useAppDispatch } from "../../../redux/store";
 
 const LogoutButton = () => {
   const navigate = useNavigate();
+  const dispatch = useAppDispatch();
 
   const handleSignOut = () => {
-    setUser({
-      uid: "",
-      email: "",
-      displayName: "",
-      photoURL: "",
-    });
+    dispatch(
+      setUser({
+        uid: "",
+        email: "",
+        displayName: "",
+        photoURL: "",
+      })
+    );
     localStorage.removeItem("user");
-    navigate("/login");
+    navigate("/home");
   };
 
   return (
