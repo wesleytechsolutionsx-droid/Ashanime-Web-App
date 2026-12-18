@@ -5,8 +5,6 @@ import { BellIcon, MenuIcon, XIcon } from "@heroicons/react/outline";
 
 import React, { useEffect } from "react";
 import { Link } from "react-router-dom";
-//@ts-ignore
-import logo from "../../assets/logo-icon.png";
 import {
   setSearchQuery,
   setCurrentPage,
@@ -192,14 +190,14 @@ export default function MobileNav({ paginate }: props) {
             <div className="relative flex items-center justify-between h-16">
               <div className="flex items-center px-2 lg:px-0">
                 <div className="flex-shrink-0">
-                  <img
-                    className="block lg:hidden h-8 w-auto"
-                    src={logo}
-                    alt="logo"
+                  <div
+                    className="block lg:hidden whitespace-nowrap outfit-medium text-lg text-white cursor-pointer"
                     onClick={() => {
                       handleLogoClick();
                     }}
-                  />
+                  >
+                    Skull <span className="text-redor">Cine Pro</span>
+                  </div>
                   <img
                     className="hidden lg:block h-8 w-auto"
                     src="https://tailwindui.com/img/logos/workflow-logo-indigo-500-mark-white-text.svg"

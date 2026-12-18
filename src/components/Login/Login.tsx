@@ -1,6 +1,4 @@
 import React, { useEffect, useState } from "react";
-//@ts-ignore
-import logo from "../../assets/logo-long.png";
 import { useNavigate } from "react-router";
 import LoginButton from "./google/LoginButton";
 import { useDispatch, useSelector } from "react-redux";
@@ -50,7 +48,9 @@ const Login = () => {
       <div className="flex flex-col gap-32 lg:gap-0 items-center justify-center lg:h-screen">
         <div className="flex flex-col justify-center items-center h-auto lg:w-96 w-80 bg-whole-page rounded-2xl">
           <div className=" mb-6 mt-6">
-            <img className="lg:h-16 h-12" src={logo} alt="logo" />
+            <div className="text-center outfit-medium text-white text-3xl lg:text-4xl">
+              Skull <span className="text-redor">Cine Pro</span>
+            </div>
           </div>
           <h2 className="text-white outfit-medium lg:text-[28px] text-[24px] lg:mb-6 mb-6 flex flex-col items-center">
             Stream Anime
@@ -151,7 +151,7 @@ const Login = () => {
             {/*  SIGN UP NOW*/}
             <div className="flex justify-center items-center">
               <div className="outfit-medium text-white text-[16px]">
-                <span>New to Ashanime?</span>
+                <span>New to Skull Cine Pro?</span>
                 <br />
                 <a
                   href="/register"

@@ -1,6 +1,5 @@
 import React, { useState } from "react";
 //@ts-ignore
-import logo from "../../assets/logo-long.png";
 import { getAuth, sendPasswordResetEmail } from "firebase/auth";
 import { useNotification } from "../../hooks/useNotification";
 import { Link } from "react-router-dom";
@@ -31,7 +30,9 @@ const ForgotPassword = () => {
         <div className="flex flex-col justify-center items-center h-auto lg:w-96 w-80 bg-whole-page rounded-2xl">
           <div className=" mb-6 mt-6">
             <Link to="/login" className="cursor-pointer">
-              <img className="lg:h-16 h-12" src={logo} alt="logo" />
+              <div className="outfit-medium text-white text-3xl lg:text-4xl">
+                Skull <span className="text-redor">Cine Pro</span>
+              </div>
             </Link>
           </div>
 

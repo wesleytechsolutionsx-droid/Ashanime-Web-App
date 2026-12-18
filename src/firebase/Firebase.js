@@ -7,9 +7,18 @@ import {
   signInAnonymously,
 } from "firebase/auth";
 import { setUser } from "../redux/google-slice";
-import { firebaseConfig } from "./firebaseConfig";
-
 const envValue = process.env.REACT_APP_FIREBASE_CONFIG;
+const firebaseConfig = envValue
+  ? JSON.parse(envValue)
+  : {
+      apiKey: "demo-api-key",
+      authDomain: "demo.firebaseapp.com",
+      databaseURL: "https://demo-default-rtdb.firebaseio.com",
+      projectId: "demo",
+      storageBucket: "demo.appspot.com",
+      messagingSenderId: "1",
+      appId: "1:1:web:demo",
+    };
 
 // Initialize Firebase
 const app = initializeApp(firebaseConfig);

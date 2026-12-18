@@ -1,7 +1,5 @@
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-//@ts-ignore
-import logo from "../../assets/logo-long.png";
 import { setSearchQuery } from "../../redux/search-slice";
 import { useAppDispatch } from "../../redux/store";
 import { useNavigate } from "react-router";
@@ -115,7 +113,9 @@ const Navbar = ({ paginate }: props) => {
       <div className="flex justify-between items-center py-4 2xl:px-15 xl:px-[4.5rem] lg:px-[2.5rem] lg: 2xl:w-[1920px] w-[1440px] ">
         <div className="flex items-center xl:gap-4 lg:gap-2">
           <div className="cursor-pointer" onClick={handleLogoClick}>
-            <img alt="logo" className="mx-auto h-6" src={logo} />
+            <div className="mx-auto whitespace-nowrap outfit-medium text-[17px] text-white">
+              Skull <span className="text-redor">Cine Pro</span>
+            </div>
           </div>
           {isDesktop && <SearchBar />}
           <div
